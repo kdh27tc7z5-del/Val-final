@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? ❤️</title>
+    <style>
+        body {
+            background-color: #ffeff2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Prevents scrolling when button moves */
+        }
+
+        #container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        #gif-container img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 80px; /* Increased gap as requested */
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 1; /* Keeps Yes on top */
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .success-text {
+            display: none;
+            color: #d63384;
+            font-size: 2.5rem;
+            font-weight: bold;
+            animation: pop 0.5s ease-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="main-content">
+            <div id="gif-container">
+                <img id="puppy-gif" src="https://i.imgur.com/v9G77z9.gif" alt="Puppy Eyes">
+            </div>
+            <h1 id="question">Will you be my Valentine zozo!?</h1>
+            
+            <div class="buttons">
+                <button id="yesBtn">Yes! ❤️</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="success-msg" class="success-text">
+            YAY lesgooooo zozo is my valentine! 🥰
+            <br>
+            <img src="https://i.imgur.com/pY6I696.gif" style="width: 250px; margin-top: 20px; border-radius: 15px;">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContent = document.getElementById('main-content');
+        const successMsg = document.getElementById('success-msg');
+
+        // Logic to move the No button randomly
+        const moveButton = () => {
+            // Screen boundaries
+            const maxWidth = window.innerWidth - noBtn.offsetWidth;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight;
+            
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        };
+
+        // Desktop Hover
+        noBtn.addEventListener('mouseover', moveButton);
+
+        // Mobile Touch
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Stop the click from happening
+            moveButton();
+        });
+
+        // Yes Button Click
+        yesBtn.addEventListener('click', () => {
+            mainContent.style.display = 'none';
+            successMsg.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
 
