@@ -13,30 +13,30 @@
             justify-content: center;
             height: 100vh;
             margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden; /* Prevents scrolling when button moves */
+            font-family: sans-serif;
+            overflow: hidden;
         }
 
         #container {
             text-align: center;
             background: white;
-            padding: 40px;
+            padding: 50px 20px;
             border-radius: 30px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            width: 80%;
+            width: 85%;
             max-width: 400px;
+            position: relative;
         }
 
         h1 {
             color: #d63384;
-            font-size: 2rem;
+            font-size: 1.8rem;
             margin-bottom: 30px;
         }
 
         #gif-container img {
             width: 100%;
-            max-width: 250px;
-            height: auto;
+            max-width: 200px;
             border-radius: 15px;
             margin-bottom: 20px;
         }
@@ -44,9 +44,9 @@
         .buttons {
             display: flex;
             justify-content: center;
-            gap: 80px; /* Increased gap as requested */
-            position: relative;
-            min-height: 60px;
+            align-items: center;
+            height: 100px; /* Space for jumping */
+            gap: 40px; 
         }
 
         button {
@@ -56,34 +56,26 @@
             border-radius: 50px;
             cursor: pointer;
             font-weight: bold;
-            transition: transform 0.2s;
         }
 
         #yesBtn {
             background-color: #ff4d6d;
             color: white;
-            z-index: 1; /* Keeps Yes on top */
         }
 
         #noBtn {
             background-color: #adb5bd;
             color: white;
             position: absolute;
-            transition: all 0.2s ease;
-            white-space: nowrap;
+            /* Initial position to the right of Yes */
+            margin-left: 130px; 
         }
 
         .success-text {
             display: none;
             color: #d63384;
-            font-size: 2.5rem;
+            font-size: 2rem;
             font-weight: bold;
-            animation: pop 0.5s ease-out;
-        }
-
-        @keyframes pop {
-            0% { transform: scale(0); }
-            100% { transform: scale(1); }
         }
     </style>
 </head>
@@ -92,9 +84,9 @@
     <div id="container">
         <div id="main-content">
             <div id="gif-container">
-                <img id="puppy-gif" src="https://i.imgur.com/v9G77z9.gif" alt="Puppy Eyes">
+                <img id="puppy-gif" src="https://media.tenor.com/j8S899n8v94AAAAj/peach-goma-phone.gif" alt="Puppy Eyes">
             </div>
-            <h1 id="question">Will you be my Valentine zozo!?</h1>
+            <h1>Will you be my Valentine zozo!?</h1>
             
             <div class="buttons">
                 <button id="yesBtn">Yes! ❤️</button>
@@ -103,9 +95,9 @@
         </div>
 
         <div id="success-msg" class="success-text">
-            YAY lesgooooo zozo is my valentine! 🥰
+            YAY ZOZO IS MY VALENTINE  🥰
             <br>
-            <img src="https://i.imgur.com/pY6I696.gif" style="width: 250px; margin-top: 20px; border-radius: 15px;">
+            <img src="https://media.tenor.com/gU_669y9A_4AAAAj/milk-and-mocha.gif" style="width: 200px; margin-top: 20px;">
         </div>
     </div>
 
@@ -115,9 +107,7 @@
         const mainContent = document.getElementById('main-content');
         const successMsg = document.getElementById('success-msg');
 
-        // Logic to move the No button randomly
         const moveButton = () => {
-            // Screen boundaries
             const maxWidth = window.innerWidth - noBtn.offsetWidth;
             const maxHeight = window.innerHeight - noBtn.offsetHeight;
             
@@ -127,18 +117,15 @@
             noBtn.style.position = 'fixed';
             noBtn.style.left = randomX + 'px';
             noBtn.style.top = randomY + 'px';
+            noBtn.style.marginLeft = '0'; // Remove the initial offset
         };
 
-        // Desktop Hover
         noBtn.addEventListener('mouseover', moveButton);
-
-        // Mobile Touch
         noBtn.addEventListener('touchstart', (e) => {
-            e.preventDefault(); // Stop the click from happening
+            e.preventDefault();
             moveButton();
         });
 
-        // Yes Button Click
         yesBtn.addEventListener('click', () => {
             mainContent.style.display = 'none';
             successMsg.style.display = 'block';
@@ -146,4 +133,3 @@
     </script>
 </body>
 </html>
-
